@@ -1,0 +1,24 @@
+<!-- templates/login.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Face Attendance - Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="center-card">
+    <h1>Face Attendance</h1>
+    {% if error %}
+      <div class="toast error">{{ error }}</div>
+    {% endif %}
+    <form method="post" class="form">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p class="muted">Default admin: <b>admin</b> / <b>admin123</b></p>
+  </div>
+</body>
+</html>

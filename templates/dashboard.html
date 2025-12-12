@@ -1,0 +1,84 @@
+<!-- templates/dashboard.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Face Attendance</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">StoryTime Attendance (Offline)</div>
+    <div>
+      Logged in as: {{ user.username }} ({{ user.role }})
+      <a class="link" href="/logout">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Attendance Window</h2>
+      {% if active_hour %}
+        <p>Active Hour: <strong>{{ active_hour }}</strong></p>
+        <p>Remaining: <span id="remaining">{{ remaining }}</span> seconds</p>
+      {% else %}
+        <p>No active attendance window right now.</p>
+      {% endif %}
+      <button id="markBtn">Mark Attendance</button>
+    </section>
+
+    {% if user.role == 'admin' %}
+    <section class="card">
+      <h2>Admin: Register Student Face</h2>
+      <form id="regForm">
+        <input id="reg_no" name="reg_no" placeholder="Reg No" required>
+        <input id="name" name="name" placeholder="Name" required>
+        <button type="submit">Capture & Register Face</button>
+      </form>
+      <p>After registration the system auto trains the model.</p>
+    </section>
+
+    <section class="card">
+      <h2>Export / Download</h2>
+      <a href="/download_log/master">Download Master Log</a>
+      <div>
+        <label>Date: <input type="date" id="exportDate" value="{{ (None) }}"></label>
+        <button id="exportBtn">Export CSV</button>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>Today's Attendance</h2>
+      <div class="att-conn">
+      <table class="tbl">
+        <thead><tr><th>Reg No</th><th>Name</th><th>Date</th><th>Hour</th><th>Time</th><th>Confidence</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for r in todays %}
+            <tr>
+              <td>{{ r[0] }}</td>
+              <td>{{ r[1] }}</td>
+              <td>{{ r[2] }}</td>
+              <td>{{ r[3] }}</td>
+              <td>{{ r[4] }}</td>
+              <td>{{ r[5] }}</td>
+              <td>{{ r[6] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    </section>
+
+  </main>
+
+  <!-- balloons for celebration -->
+  <div id="balloons" class="balloons" style="display:none;"></div>
+
+  <script src="/static/script.js"></script>
+  <script>
+    const userRole = "{{ user.role }}";
+  </script>
+</body>
+</html>
